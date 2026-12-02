@@ -48,14 +48,21 @@ doesn't handle are configured as follows:
 
 1. On the left menu, under **Configuration**, click on **Network Policies → Add Network Policy**.
 <img width="887" height="655" alt="image" src="https://github.com/user-attachments/assets/779da94c-63fa-430e-b25c-e8c9a7fefa21" />
+
+2. Enable only **Wireless** and add the **Policy Name** and click **Next**.
+<img width="1322" height="648" alt="image" src="https://github.com/user-attachments/assets/177cf4d3-0465-414b-ba8a-5e1f830ece63" />
+
+3. Click on the + sign under **Wireless Networks** to create a new SSID.
+<img width="1335" height="470" alt="image" src="https://github.com/user-attachments/assets/36568ee8-bac8-4c99-b52a-f6e2ac412f4e" />
+
    
-3. Click **+** to create a new SSID.
-4. Set **Name (SSID)** to `LongFi-Passpoint`. Use exactly this name in the `ssid` line of the
+5. Click **+** to create a new SSID.
+6. Set **Name (SSID)** to `LongFi-Passpoint`. Use exactly this name in the `ssid` line of the
    [Supplemental CLI](#supplemental-cli).
    <!-- TODO: confirm whether a name with a space works in the CLI if quoted, e.g. ssid "LongFi Passpoint" -->
    <!-- TODO: confirm the CLI ssid line uses Name (SSID), not Broadcast Name -->
 
-5. Set **Broadcast Name** to `LongFi Passpoint` or any name you like (e.g. `Laguna Passpoint`).
+7. Set **Broadcast Name** to `LongFi Passpoint` or any name you like (e.g. `Laguna Passpoint`).
 
    > **Note:** The SSID name doesn't matter for Passpoint/Hotspot 2.0. Devices decide whether to
    > connect from the Passpoint/Hotspot 2.0 information the AP advertises in its beacons and in
@@ -65,29 +72,29 @@ doesn't handle are configured as follows:
 
    <!-- screenshot: new SSID, Name (SSID) and Broadcast Name -->
 
-6. Under **Broadcast SSID Using**, disable 2.4 GHz. 2.4 GHz isn't voice grade, and most modern
+8. Under **Broadcast SSID Using**, disable 2.4 GHz. 2.4 GHz isn't voice grade, and most modern
    devices use it only as a last resort. Enabling it can also make devices move between 2.4 GHz
    and 5 or 6 GHz, causing brief disconnections and poor roaming between APs, even when 5 or
    6 GHz is available.
-7. Enable 5 GHz. If your hardware supports 6 GHz and it fits your requirements, enable it too.
+9. Enable 5 GHz. If your hardware supports 6 GHz and it fits your requirements, enable it too.
 
    <!-- screenshot: Broadcast SSID Using -->
 
-8. Scroll down to **SSID Usage**.
-9. Under **SSID Authentication**, select **Enterprise**.
-10. Leave the **Hotspot** setting **Disabled**. The Supplemental CLI enables it.
-11. Under **Key Management**, select **WPA3-802.1X**.
+10. Scroll down to **SSID Usage**.
+11. Under **SSID Authentication**, select **Enterprise**.
+12. Leave the **Hotspot** setting **Disabled**. The Supplemental CLI enables it.
+13. Under **Key Management**, select **WPA3-802.1X**.
 
     > **Note:** 6 GHz requires WPA3. If your APs don't support 6 GHz, you may want to use
     > WPA2-802.1X or transition mode to support legacy clients.
 
-12. You may enable **Transition Mode** if it applies. Check with your vendor, industry best
+14. You may enable **Transition Mode** if it applies. Check with your vendor, industry best
     practices, and your organization's requirements to confirm the best settings for your
     environment.
 
     <!-- screenshot: SSID Usage -->
 
-13. Scroll down to **Authentication Settings**.
+15. Scroll down to **Authentication Settings**.
 
 ### Configuring RADIUS for the Passpoint SSID
 
