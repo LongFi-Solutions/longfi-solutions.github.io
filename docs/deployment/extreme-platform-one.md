@@ -176,7 +176,7 @@ Before applying it, replace the placeholders:
 | `<YOUR-NAS-ID-HERE>` | The NAS-ID LongFi provided. **It must be unique to each site.** |
 
 The Supplemental CLI template is the following:
-
+```text
 no hotspot profile LongFi-HS20
 hotspot profile LongFi-HS20
 hotspot profile LongFi-HS20 anqp-domain-id 1
@@ -226,6 +226,7 @@ hotspot profile LongFi-HS20 3gpp-info country-code 310 network-code 150
 hotspot profile LongFi-HS20 3gpp-info country-code 313 network-code 100
 ssid <YOUR-SSID-NAME-HERE> hotspot-profile LongFi-HS20
 aaa attribute NAS-Identifier <YOUR-NAS-ID-HERE>
+```
 
 > **Note:** The first line, `no hotspot profile LongFi-HS20`, removes any existing profile with
 > that name so the profile is rebuilt from scratch each time the CLI is applied.
