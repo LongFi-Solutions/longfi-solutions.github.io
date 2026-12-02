@@ -171,12 +171,61 @@ Before applying it, replace the placeholders:
 
 | Placeholder | Replace with |
 |---|---|
-| `<YOUR-VENUE-NAME-HERE>` | Your venue name, with no spaces (e.g. `LagunaDancingEagle`) |
+| `<YOUR-VENUE-NAME-HERE>` | Your venue name, with no spaces (e.g. `BusinessName`) |
 | `<YOUR-SSID-NAME-HERE>` | The **Name (SSID)** from step 3 above (e.g. `LongFi-Passpoint`) |
 | `<YOUR-NAS-ID-HERE>` | The NAS-ID LongFi provided. **It must be unique to each site.** |
 
-The Supplemental CLI template is here:
-[Supplemental-CLI-Template](https://github.com/LongFi-Solutions/wlan-configs/blob/main/extreme/platform-one/Supplemental-CLI-Template)
+The Supplemental CLI template is the following:
+
+no hotspot profile LongFi-HS20
+hotspot profile LongFi-HS20
+hotspot profile LongFi-HS20 anqp-domain-id 1
+hotspot profile LongFi-HS20 network-type 2 access-internet
+hotspot profile LongFi-HS20 ip-type ipv4 3 ipv6 0
+hotspot profile LongFi-HS20 wan-metrics link-up symmetric link-speed 1000000
+hotspot profile LongFi-HS20 operator-name LONGFISOLUTIONS:US language-code eng
+hotspot profile LongFi-HS20 venue group 1 type 7
+hotspot profile LongFi-HS20 venue-name <YOUR-VENUE-NAME-HERE> language-code eng
+hotspot profile LongFi-HS20 domain-name longfisolutions.com
+hotspot profile LongFi-HS20 domain-name freedomfi.com
+hotspot profile LongFi-HS20 domain-name attwifi.com
+hotspot profile LongFi-HS20 domain-name wlan.mnc410.mcc310.3gppnetwork.org
+hotspot profile LongFi-HS20 domain-name wlan.mnc280.mcc310.3gppnetwork.org
+hotspot profile LongFi-HS20 domain-name wlan.mnc150.mcc310.3gppnetwork.org
+hotspot profile LongFi-HS20 domain-name wlan.mnc100.mcc313.3gppnetwork.org
+hotspot profile LongFi-HS20 roaming-oi F4F5E8F5F4
+hotspot profile LongFi-HS20 roaming-oi 2A2F830000
+hotspot profile LongFi-HS20 nai-realm longfisolutions.com encoding-type 0
+hotspot profile LongFi-HS20 nai-realm longfisolutions.com eap-method 13
+hotspot profile LongFi-HS20 nai-realm longfisolutions.com eap-method 13 auth-method 5 inner-auth 6
+hotspot profile LongFi-HS20 nai-realm freedomfi.com encoding-type 0
+hotspot profile LongFi-HS20 nai-realm freedomfi.com eap-method 13
+hotspot profile LongFi-HS20 nai-realm freedomfi.com eap-method 13 auth-method 5 inner-auth 6
+hotspot profile LongFi-HS20 nai-realm hellohelium.com encoding-type 0
+hotspot profile LongFi-HS20 nai-realm hellohelium.com eap-method 13
+hotspot profile LongFi-HS20 nai-realm hellohelium.com eap-method 13 auth-method 5 inner-auth 6
+hotspot profile LongFi-HS20 nai-realm wlan.mnc410.mcc310.3gppnetwork.org encoding-type 0
+hotspot profile LongFi-HS20 nai-realm wlan.mnc410.mcc310.3gppnetwork.org eap-method 18
+hotspot profile LongFi-HS20 nai-realm wlan.mnc410.mcc310.3gppnetwork.org eap-method 18 auth-method 5 inner-auth 1
+hotspot profile LongFi-HS20 nai-realm wlan.mnc410.mcc310.3gppnetwork.org eap-method 18 auth-method 5 inner-auth 2
+hotspot profile LongFi-HS20 nai-realm wlan.mnc280.mcc310.3gppnetwork.org encoding-type 0
+hotspot profile LongFi-HS20 nai-realm wlan.mnc280.mcc310.3gppnetwork.org eap-method 18
+hotspot profile LongFi-HS20 nai-realm wlan.mnc280.mcc310.3gppnetwork.org eap-method 18 auth-method 5 inner-auth 1
+hotspot profile LongFi-HS20 nai-realm wlan.mnc280.mcc310.3gppnetwork.org eap-method 18 auth-method 5 inner-auth 2
+hotspot profile LongFi-HS20 nai-realm wlan.mnc150.mcc310.3gppnetwork.org encoding-type 0
+hotspot profile LongFi-HS20 nai-realm wlan.mnc150.mcc310.3gppnetwork.org eap-method 18
+hotspot profile LongFi-HS20 nai-realm wlan.mnc150.mcc310.3gppnetwork.org eap-method 18 auth-method 5 inner-auth 1
+hotspot profile LongFi-HS20 nai-realm wlan.mnc150.mcc310.3gppnetwork.org eap-method 18 auth-method 5 inner-auth 2
+hotspot profile LongFi-HS20 nai-realm wlan.mnc100.mcc313.3gppnetwork.org encoding-type 0
+hotspot profile LongFi-HS20 nai-realm wlan.mnc100.mcc313.3gppnetwork.org eap-method 18
+hotspot profile LongFi-HS20 nai-realm wlan.mnc100.mcc313.3gppnetwork.org eap-method 18 auth-method 5 inner-auth 1
+hotspot profile LongFi-HS20 nai-realm wlan.mnc100.mcc313.3gppnetwork.org eap-method 18 auth-method 5 inner-auth 2
+hotspot profile LongFi-HS20 3gpp-info country-code 310 network-code 410
+hotspot profile LongFi-HS20 3gpp-info country-code 310 network-code 280
+hotspot profile LongFi-HS20 3gpp-info country-code 310 network-code 150
+hotspot profile LongFi-HS20 3gpp-info country-code 313 network-code 100
+ssid <YOUR-SSID-NAME-HERE> hotspot-profile LongFi-HS20
+aaa attribute NAS-Identifier <YOUR-NAS-ID-HERE>
 
 > **Note:** The first line, `no hotspot profile LongFi-HS20`, removes any existing profile with
 > that name so the profile is rebuilt from scratch each time the CLI is applied.
