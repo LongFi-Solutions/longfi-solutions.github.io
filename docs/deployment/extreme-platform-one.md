@@ -97,36 +97,48 @@ doesn't handle are configured as follows:
 
 1. Under **Authentication Settings → Authenticate via RADIUS Server → Default RADIUS Server
    Group**, click **+** to add a new RADIUS server.
+<img width="1291" height="359" alt="image" src="https://github.com/user-attachments/assets/cc38faf0-59db-47f8-8482-995d01e9dcc5" />
+   
 2. Set the RADIUS server group **NAME**, e.g. `Passpoint-RADIUS`.
 3. Add a description.
 4. On the **External RADIUS Server** tab, click **+** to add a new RADIUS server.
-5. In the pop-up window, name the RADIUS server. You're starting with the local radsecproxy and
+<img width="1260" height="646" alt="image" src="https://github.com/user-attachments/assets/967cc318-ced8-4768-858c-30c986d0f30c" />
+
+   
+7. In the pop-up window, name the RADIUS server. You're starting with the local radsecproxy and
    will switch to RadSec later, so use a name such as `Passpoint-Local-RadSecProxy`. You can add
    another server, such as `Passpoint-RadSec`, later.
-6. Add a description.
-7. Under **Type**, choose **Standard**.
-8. Under **IP/Host Name**, set the IP address of the VM you deployed for the local radsecproxy.
+8. Add a description.
+9. Under **Type**, choose **Standard**.
+<img width="1204" height="630" alt="image" src="https://github.com/user-attachments/assets/36fa582e-65e2-4b88-a78b-37d2ab4929bc" />
+
+10. Under **IP/Host Name**, set the IP address of the VM you deployed for the local radsecproxy.
    1. If you haven't created that IP object yet, click **+**. In the pop-up window, name the IP
       object, e.g. `Passpoint-Local-RadSecProxy-IPs`.
    2. Under **IP Address**, add the radsecproxy VM's IP address (or several, for HA/failover).
    3. At the bottom right, click **Save IP Object**.
-9. You're returned to the **New RADIUS Server** window.
-10. Select the new IP object under **IP/Host Name**.
-11. Under **Server Type**, enable **Authentication** and use port **1812**.
-12. Under **Server Type**, enable **Accounting** and use port **1813**.
-13. Under **Shared Secret**, enter the shared secret you set in the radsecproxy VM setup script.
+<img width="1207" height="499" alt="image" src="https://github.com/user-attachments/assets/3af9536f-d825-4613-b2c8-f4ea394c0ada" />
+
+
+11. You're returned to the **New RADIUS Server** window.
+12. Select the new IP object under **IP/Host Name**.
+13. Under **Server Type**, enable **Authentication** and use port **1812**.
+14. Under **Server Type**, enable **Accounting** and use port **1813**.
+15. Under **Shared Secret**, enter the shared secret you set in the radsecproxy VM setup script.
     (If you set the secret here first, save it. You'll need it when you deploy the VM.)
 
-    <!-- screenshot: New RADIUS Server window -->
+<img width="1205" height="629" alt="image" src="https://github.com/user-attachments/assets/d0d4b66f-ebd4-4c06-93f8-77fca9c8231a" />
 
-14. Click **Save External RADIUS**.
-15. You're returned to the **Configure RADIUS Servers** window.
-16. Under **External RADIUS Server**, make sure the new RADIUS server is selected, then click
+
+16. Click **Save External RADIUS**.
+17. You're returned to the **Configure RADIUS Servers** window.
+18. Under **External RADIUS Server**, make sure the new RADIUS server is selected, then click
     **Save RADIUS**.
-17. You're returned to the SSID window and its **Authentication Settings**.
-18. For **Default RADIUS Server Group**, click **Select** and choose the new RADIUS server.
+19. You're returned to the SSID window and its **Authentication Settings**.
+20. For **Default RADIUS Server Group**, click **Select** and choose the new RADIUS server.
 
-    <!-- screenshot: Authentication Settings with the RADIUS server group selected -->
+<img width="1267" height="656" alt="image" src="https://github.com/user-attachments/assets/7ba64c16-4bf4-4629-adc8-cf09f065e173" />
+
 
 ### Finalize the SSID settings
 
