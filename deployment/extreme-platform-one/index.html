@@ -1005,16 +1005,15 @@ doesn't handle are configured as follows:</p>
 <img width="1335" height="470" alt="image" src="https://github.com/user-attachments/assets/36568ee8-bac8-4c99-b52a-f6e2ac412f4e" /></p>
 </li>
 <li>
-<p>Click <strong>+</strong> to create a new SSID.</p>
-</li>
-<li>Set <strong>Name (SSID)</strong> to <code>LongFi-Passpoint</code>. Use exactly this name in the <code>ssid</code> line of the
+<p>Set <strong>Name (SSID)</strong> to <code>LongFi-Passpoint</code>. Use exactly this name in the <code>ssid</code> line of the
    <a href="#supplemental-cli">Supplemental CLI</a>.
-   <!-- TODO: confirm whether a name with a space works in the CLI if quoted, e.g. ssid "LongFi Passpoint" --></li>
+   <!-- TODO: confirm whether a name with a space works in the CLI if quoted, e.g. ssid "LongFi Passpoint" --></p>
+</li>
 </ol>
 <!-- TODO: confirm the CLI ssid line uses Name (SSID), not Broadcast Name -->
 
 <ol>
-<li>Set <strong>Broadcast Name</strong> to <code>LongFi Passpoint</code> or any name you like (e.g. <code>Laguna Passpoint</code>).</li>
+<li>Set <strong>Broadcast Name</strong> to <code>LongFi Passpoint</code> or any name you like (e.g. <code>Company Name Passpoint</code>).</li>
 </ol>
 <blockquote>
 <p><strong>Note:</strong> The SSID name doesn't matter for Passpoint/Hotspot 2.0. Devices decide whether to
@@ -1023,17 +1022,14 @@ connect from the Passpoint/Hotspot 2.0 information the AP advertises in its beac
 In this guide, all of that is configured by copying and pasting the
 <a href="#supplemental-cli">Supplemental CLI</a>.</p>
 </blockquote>
-<!-- screenshot: new SSID, Name (SSID) and Broadcast Name -->
-
 <ol>
 <li>Under <strong>Broadcast SSID Using</strong>, disable 2.4 GHz. 2.4 GHz isn't voice grade, and most modern
    devices use it only as a last resort. Enabling it can also make devices move between 2.4 GHz
    and 5 or 6 GHz, causing brief disconnections and poor roaming between APs, even when 5 or
    6 GHz is available.</li>
-<li>Enable 5 GHz. If your hardware supports 6 GHz and it fits your requirements, enable it too.</li>
+<li>Enable 5 GHz. If your hardware supports 6 GHz and it meets your requirements, enable it as well.</li>
 </ol>
-<!-- screenshot: Broadcast SSID Using -->
-
+<p><img width="1320" height="448" alt="image" src="https://github.com/user-attachments/assets/22f4401b-9967-4ce5-b8da-ea0a3692d917" /></p>
 <ol>
 <li>Scroll down to <strong>SSID Usage</strong>.</li>
 <li>Under <strong>SSID Authentication</strong>, select <strong>Enterprise</strong>.</li>
@@ -1049,11 +1045,11 @@ WPA2-802.1X or transition mode to support legacy clients.</p>
 <p>You may enable <strong>Transition Mode</strong> if it applies. Check with your vendor, industry best
     practices, and your organization's requirements to confirm the best settings for your
     environment.</p>
-<!-- screenshot: SSID Usage -->
 </li>
-<li>
-<p>Scroll down to <strong>Authentication Settings</strong>.</p>
-</li>
+</ol>
+<p><img width="1285" height="658" alt="image" src="https://github.com/user-attachments/assets/0182a0ed-d946-4524-9b56-bfe0961bbc73" /></p>
+<ol>
+<li>Scroll down to <strong>Authentication Settings</strong>.</li>
 </ol>
 <h3 id="configuring-radius-for-the-passpoint-ssid">Configuring RADIUS for the Passpoint SSID<a class="headerlink" href="#configuring-radius-for-the-passpoint-ssid" title="Permanent link">&para;</a></h3>
 <ol>
