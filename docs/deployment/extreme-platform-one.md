@@ -46,7 +46,7 @@ RADIUS server in your WLAN controller.
 Most of the Passpoint settings are configured with the Supplemental CLI. The SSID settings it
 doesn't handle are configured as follows:
 
-1. Go to **Network Policies → Wireless → Configuration Settings → Wireless Networks**.
+1. On the left menu, under **Configuration**, click on **Network Policies → Add Network Policy**.
 <img width="887" height="655" alt="image" src="https://github.com/user-attachments/assets/779da94c-63fa-430e-b25c-e8c9a7fefa21" />
    
 3. Click **+** to create a new SSID.
