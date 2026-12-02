@@ -1,0 +1,163 @@
+# Extreme Networks Platform ONE Passpoint Conversion — Basic Settings
+
+For support, contact [support@longfisolutions.com](mailto:support@longfisolutions.com).
+
+## High-level steps
+
+1. [Deploy the local RadSecProxy VM](#local-radsecproxy-vm)
+2. [RADIUS settings](#radius)
+3. [Configure the SSID in the Network Policy](#configuring-the-ssid-in-the-network-policy)
+4. [Supplemental CLI](#supplemental-cli)
+
+## Local RadSecProxy VM
+
+Your AP vendor and WLAN controller platform don't support RadSec natively, so you'll deploy a
+local radsecproxy. It converts clear-text UDP RADIUS into TLS-encrypted RadSec. You'll need the
+certificates LongFi sent in your onboarding and activation emails. Our public GitHub repository
+explains how to set up the local radsecproxy:
+
+<https://github.com/LongFi-Solutions/longfi-radsecproxy>
+
+The repository includes a setup script that prompts you for a new shared secret. It also gives
+exact commands, plus examples of using `scp` to copy the scripts from your workstation to the new
+virtual machine and build the project. **Save the new shared secret.** You'll need it to
+configure RADIUS in your WLAN controller. The README also has troubleshooting examples, a
+command cheat sheet, and a fetch utility that shows whether your deployment is working.
+
+## RADIUS
+
+With the local radsecproxy deployed, configure RADIUS using your new VM's IP address on your
+local network.
+
+| Setting | Value |
+|---|---|
+| Authentication Server | Your local radsecproxy VM's IP address |
+| Authentication Port | 1812 |
+| Accounting Server | The same local radsecproxy VM IP address |
+| Accounting Port | 1813 |
+| RadSec | Disabled |
+| Shared Secret | The secret you set in the radsecproxy setup script |
+
+Save the shared secret when you run the setup script. You'll enter it as the shared secret on the
+RADIUS server in your WLAN controller.
+
+## Configuring the SSID in the Network Policy
+
+Most of the Passpoint settings are configured with the Supplemental CLI. The SSID settings it
+doesn't handle are configured as follows:
+
+1. Go to **Network Policies → Wireless → Configuration Settings → Wireless Networks**.
+2. Click **+** to create a new SSID.
+3. Set **Name (SSID)** to `LongFi-Passpoint`. Use exactly this name in the `ssid` line of the
+   [Supplemental CLI](#supplemental-cli).
+   <!-- TODO: confirm whether a name with a space works in the CLI if quoted, e.g. ssid "LongFi Passpoint" -->
+   <!-- TODO: confirm the CLI ssid line uses Name (SSID), not Broadcast Name -->
+
+4. Set **Broadcast Name** to `LongFi Passpoint` or any name you like (e.g. `Laguna Passpoint`).
+
+   > **Note:** The SSID name doesn't matter for Passpoint/Hotspot 2.0. Devices decide whether to
+   > connect from the Passpoint/Hotspot 2.0 information the AP advertises in its beacons and in
+   > 802.11u (ANQP) responses, such as the roaming consortium OIs, NAI realms, and domain names.
+   > In this guide, all of that is configured by copying and pasting the
+   > [Supplemental CLI](#supplemental-cli).
+
+   <!-- screenshot: new SSID, Name (SSID) and Broadcast Name -->
+
+5. Under **Broadcast SSID Using**, disable 2.4 GHz. 2.4 GHz isn't voice grade, and most modern
+   devices use it only as a last resort. Enabling it can also make devices move between 2.4 GHz
+   and 5 or 6 GHz, causing brief disconnections and poor roaming between APs, even when 5 or
+   6 GHz is available.
+6. Enable 5 GHz. If your hardware supports 6 GHz and it fits your requirements, enable it too.
+
+   <!-- screenshot: Broadcast SSID Using -->
+
+7. Scroll down to **SSID Usage**.
+8. Under **SSID Authentication**, select **Enterprise**.
+9. Leave the **Hotspot** setting **Disabled**. The Supplemental CLI enables it.
+10. Under **Key Management**, select **WPA3-802.1X**.
+
+    > **Note:** 6 GHz requires WPA3. If your APs don't support 6 GHz, you may want to use
+    > WPA2-802.1X or transition mode to support legacy clients.
+
+11. You may enable **Transition Mode** if it applies. Check with your vendor, industry best
+    practices, and your organization's requirements to confirm the best settings for your
+    environment.
+
+    <!-- screenshot: SSID Usage -->
+
+12. Scroll down to **Authentication Settings**.
+
+### Configuring RADIUS for the Passpoint SSID
+
+1. Under **Authentication Settings → Authenticate via RADIUS Server → Default RADIUS Server
+   Group**, click **+** to add a new RADIUS server.
+2. Set the RADIUS server group **NAME**, e.g. `Passpoint-RADIUS`.
+3. Add a description.
+4. On the **External RADIUS Server** tab, click **+** to add a new RADIUS server.
+5. In the pop-up window, name the RADIUS server. You're starting with the local radsecproxy and
+   will switch to RadSec later, so use a name such as `Passpoint-Local-RadSecProxy`. You can add
+   another server, such as `Passpoint-RadSec`, later.
+6. Add a description.
+7. Under **Type**, choose **Standard**.
+8. Under **IP/Host Name**, set the IP address of the VM you deployed for the local radsecproxy.
+   1. If you haven't created that IP object yet, click **+**. In the pop-up window, name the IP
+      object, e.g. `Passpoint-Local-RadSecProxy-IPs`.
+   2. Under **IP Address**, add the radsecproxy VM's IP address (or several, for HA/failover).
+   3. At the bottom right, click **Save IP Object**.
+9. You're returned to the **New RADIUS Server** window.
+10. Select the new IP object under **IP/Host Name**.
+11. Under **Server Type**, enable **Authentication** and use port **1812**.
+12. Under **Server Type**, enable **Accounting** and use port **1813**.
+13. Under **Shared Secret**, enter the shared secret you set in the radsecproxy VM setup script.
+    (If you set the secret here first, save it. You'll need it when you deploy the VM.)
+
+    <!-- screenshot: New RADIUS Server window -->
+
+14. Click **Save External RADIUS**.
+15. You're returned to the **Configure RADIUS Servers** window.
+16. Under **External RADIUS Server**, make sure the new RADIUS server is selected, then click
+    **Save RADIUS**.
+17. You're returned to the SSID window and its **Authentication Settings**.
+18. For **Default RADIUS Server Group**, click **Select** and choose the new RADIUS server.
+
+    <!-- screenshot: Authentication Settings with the RADIUS server group selected -->
+
+### Finalize the SSID settings
+
+The last SSID settings this guide covers are the **User Access Settings**.
+
+1. Scroll down to **User Access Settings**.
+2. Under **Default User Profile**, select the VLAN for Passpoint Wi-Fi users (or a VLAN group,
+   dynamic VLAN pooling, etc.).
+3. You may need to click **+** to create a new VLAN or group.
+
+   > **Recommendation:** You can use an existing guest Wi-Fi VLAN, but we recommend a separate
+   > one. It's easier to manage, and it makes logging, analytics, and monitoring of Passpoint
+   > users, traffic, and policies simpler. Give it a larger DHCP pool than usual with a shorter
+   > lease time, since many users are transient and may connect only briefly.
+
+4. Apply any other SSID settings your network requires, then click **Save**.
+5. Apply any other settings you need, assign SSIDs with Classification Rules, and apply the
+   Supplemental CLI.
+
+   <!-- screenshot: User Access Settings -->
+
+## Supplemental CLI
+
+All of the required Passpoint/Hotspot 2.0 settings can be configured with the Supplemental CLI.
+Whether to apply it at the Network Policy, AP group, or device level depends on your organization
+and workflow.
+
+Before applying it, replace the placeholders:
+
+| Placeholder | Replace with |
+|---|---|
+| `<YOUR-VENUE-NAME-HERE>` | Your venue name, with no spaces (e.g. `LagunaDancingEagle`) |
+| `<YOUR-SSID-NAME-HERE>` | The **Name (SSID)** from step 3 above (e.g. `LongFi-Passpoint`) |
+| `<YOUR-NAS-ID-HERE>` | The NAS-ID LongFi provided. **It must be unique to each site.** |
+
+The Supplemental CLI template is here:
+[Supplemental-CLI-Template](https://github.com/LongFi-Solutions/wlan-configs/blob/main/extreme/platform-one/Supplemental-CLI-Template)
+
+> **Note:** The first line, `no hotspot profile LongFi-HS20`, removes any existing profile with
+> that name so the profile is rebuilt from scratch each time the CLI is applied.
