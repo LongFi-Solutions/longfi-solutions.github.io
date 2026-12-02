@@ -1053,42 +1053,58 @@ WPA2-802.1X or transition mode to support legacy clients.</p>
 </ol>
 <h3 id="configuring-radius-for-the-passpoint-ssid">Configuring RADIUS for the Passpoint SSID<a class="headerlink" href="#configuring-radius-for-the-passpoint-ssid" title="Permanent link">&para;</a></h3>
 <ol>
-<li>Under <strong>Authentication Settings → Authenticate via RADIUS Server → Default RADIUS Server
-   Group</strong>, click <strong>+</strong> to add a new RADIUS server.</li>
-<li>Set the RADIUS server group <strong>NAME</strong>, e.g. <code>Passpoint-RADIUS</code>.</li>
+<li>
+<p>Under <strong>Authentication Settings → Authenticate via RADIUS Server → Default RADIUS Server
+   Group</strong>, click <strong>+</strong> to add a new RADIUS server.
+<img width="1291" height="359" alt="image" src="https://github.com/user-attachments/assets/cc38faf0-59db-47f8-8482-995d01e9dcc5" /></p>
+</li>
+<li>
+<p>Set the RADIUS server group <strong>NAME</strong>, e.g. <code>Passpoint-RADIUS</code>.</p>
+</li>
 <li>Add a description.</li>
-<li>On the <strong>External RADIUS Server</strong> tab, click <strong>+</strong> to add a new RADIUS server.</li>
-<li>In the pop-up window, name the RADIUS server. You're starting with the local radsecproxy and
+<li>
+<p>On the <strong>External RADIUS Server</strong> tab, click <strong>+</strong> to add a new RADIUS server.
+<img width="1260" height="646" alt="image" src="https://github.com/user-attachments/assets/967cc318-ced8-4768-858c-30c986d0f30c" /></p>
+</li>
+<li>
+<p>In the pop-up window, name the RADIUS server. You're starting with the local radsecproxy and
    will switch to RadSec later, so use a name such as <code>Passpoint-Local-RadSecProxy</code>. You can add
-   another server, such as <code>Passpoint-RadSec</code>, later.</li>
+   another server, such as <code>Passpoint-RadSec</code>, later.</p>
+</li>
 <li>Add a description.</li>
-<li>Under <strong>Type</strong>, choose <strong>Standard</strong>.</li>
-<li>Under <strong>IP/Host Name</strong>, set the IP address of the VM you deployed for the local radsecproxy.</li>
+<li>
+<p>Under <strong>Type</strong>, choose <strong>Standard</strong>.
+<img width="1204" height="630" alt="image" src="https://github.com/user-attachments/assets/36fa582e-65e2-4b88-a78b-37d2ab4929bc" /></p>
+</li>
+<li>
+<p>Under <strong>IP/Host Name</strong>, set the IP address of the VM you deployed for the local radsecproxy.</p>
+</li>
 <li>If you haven't created that IP object yet, click <strong>+</strong>. In the pop-up window, name the IP
       object, e.g. <code>Passpoint-Local-RadSecProxy-IPs</code>.</li>
 <li>Under <strong>IP Address</strong>, add the radsecproxy VM's IP address (or several, for HA/failover).</li>
-<li>At the bottom right, click <strong>Save IP Object</strong>.</li>
-<li>You're returned to the <strong>New RADIUS Server</strong> window.</li>
+<li>
+<p>At the bottom right, click <strong>Save IP Object</strong>.
+<img width="1207" height="499" alt="image" src="https://github.com/user-attachments/assets/3af9536f-d825-4613-b2c8-f4ea394c0ada" /></p>
+</li>
+<li>
+<p>You're returned to the <strong>New RADIUS Server</strong> window.</p>
+</li>
 <li>Select the new IP object under <strong>IP/Host Name</strong>.</li>
 <li>Under <strong>Server Type</strong>, enable <strong>Authentication</strong> and use port <strong>1812</strong>.</li>
 <li>Under <strong>Server Type</strong>, enable <strong>Accounting</strong> and use port <strong>1813</strong>.</li>
-<li>
-<p>Under <strong>Shared Secret</strong>, enter the shared secret you set in the radsecproxy VM setup script.
-    (If you set the secret here first, save it. You'll need it when you deploy the VM.)</p>
-<!-- screenshot: New RADIUS Server window -->
-</li>
-<li>
-<p>Click <strong>Save External RADIUS</strong>.</p>
-</li>
+<li>Under <strong>Shared Secret</strong>, enter the shared secret you set in the radsecproxy VM setup script.
+    (If you set the secret here first, save it. You'll need it when you deploy the VM.)</li>
+</ol>
+<p><img width="1205" height="629" alt="image" src="https://github.com/user-attachments/assets/d0d4b66f-ebd4-4c06-93f8-77fca9c8231a" /></p>
+<ol>
+<li>Click <strong>Save External RADIUS</strong>.</li>
 <li>You're returned to the <strong>Configure RADIUS Servers</strong> window.</li>
 <li>Under <strong>External RADIUS Server</strong>, make sure the new RADIUS server is selected, then click
     <strong>Save RADIUS</strong>.</li>
 <li>You're returned to the SSID window and its <strong>Authentication Settings</strong>.</li>
-<li>
-<p>For <strong>Default RADIUS Server Group</strong>, click <strong>Select</strong> and choose the new RADIUS server.</p>
-<!-- screenshot: Authentication Settings with the RADIUS server group selected -->
-</li>
+<li>For <strong>Default RADIUS Server Group</strong>, click <strong>Select</strong> and choose the new RADIUS server.</li>
 </ol>
+<p><img width="1267" height="656" alt="image" src="https://github.com/user-attachments/assets/7ba64c16-4bf4-4629-adc8-cf09f065e173" /></p>
 <h3 id="finalize-the-ssid-settings">Finalize the SSID settings<a class="headerlink" href="#finalize-the-ssid-settings" title="Permanent link">&para;</a></h3>
 <p>The last SSID settings this guide covers are the <strong>User Access Settings</strong>.</p>
 <ol>
