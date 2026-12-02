@@ -177,14 +177,14 @@ Before applying it, replace the placeholders:
 
 The Supplemental CLI template is the following:
 
-> no hotspot profile LongFi-HS20
-> hotspot profile LongFi-HS20
-> hotspot profile LongFi-HS20 anqp-domain-id 1
-> hotspot profile LongFi-HS20 network-type 2 access-internet
-> hotspot profile LongFi-HS20 ip-type ipv4 3 ipv6 0
-> hotspot profile LongFi-HS20 wan-metrics link-up symmetric link-speed 1000000
-> hotspot profile LongFi-HS20 operator-name LONGFISOLUTIONS:US language-code eng
-> hotspot profile LongFi-HS20 venue group 1 type 7
+no hotspot profile LongFi-HS20
+hotspot profile LongFi-HS20
+hotspot profile LongFi-HS20 anqp-domain-id 1
+hotspot profile LongFi-HS20 network-type 2 access-internet
+hotspot profile LongFi-HS20 ip-type ipv4 3 ipv6 0
+hotspot profile LongFi-HS20 wan-metrics link-up symmetric link-speed 1000000
+hotspot profile LongFi-HS20 operator-name LONGFISOLUTIONS:US language-code eng
+hotspot profile LongFi-HS20 venue group 1 type 7
 hotspot profile LongFi-HS20 venue-name <YOUR-VENUE-NAME-HERE> language-code eng
 hotspot profile LongFi-HS20 domain-name longfisolutions.com
 hotspot profile LongFi-HS20 domain-name freedomfi.com
