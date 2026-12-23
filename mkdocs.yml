@@ -56,7 +56,7 @@ nav:
     # - Introduction: deployment/index.md
     - Alta-Labs: deployment/alta-labs.md
     - Cambium: deployment/cambium.md
-    - Extreme Cloud IQ: extremecloud-iq-with-radsec.md 
+    - Extreme Cloud IQ: deployment/extremecloud-iq-with-radsec.md 
     - Meraki: deployment/meraki.md
     - Mist: deployment/mist.md
     - Omada: deployment/omada-networks.md
