@@ -141,7 +141,7 @@ Each Device Group holds one AP model, so repeat this for every model that will c
 6. If the controller warns that the change affects a radio's **primary BSSID**, stop: that radio will reset and drop its clients. Pick a time when that's acceptable, or assign the SSID so it isn't the primary BSSID.
 7. Select **Save**. The controller pushes the change to the APs in that group; they don't reboot.
 
-## 
+ 
 
 ## Sources
 
